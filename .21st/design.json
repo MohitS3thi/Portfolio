@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "project": {
+    "name": "Portfolio",
+    "productType": "personal developer portfolio (single static page)",
+    "stack": ["html", "css", "vanilla-js", "aws-s3", "cloudfront"]
+  },
+  "sources": {
+    "tokens": ["styles.css"],
+    "components": ["index.html"],
+    "assets": ["assets"],
+    "instructions": ["README.md"]
+  },
+  "design": {
+    "colorMode": "light, with a dark closing band (contact + footer)",
+    "colors": {
+      "paper": "#FBF5EA",
+      "ink": "#14120E",
+      "ink-dim": "#585041",
+      "ink-faint": "#736956",
+      "rule": "#C9BFAC",
+      "rule-soft": "#DAD2C1",
+      "live": "#166B41",
+      "signal": "#A83E0E",
+      "closing-signal": "#E9A63C",
+      "closing-live": "#6ECF9B"
+    },
+    "typography": {
+      "sans": "Archivo (variable wdth 62-125, wght 400-700)",
+      "mono": "IBM Plex Mono 400/500",
+      "hero-name": "clamp(2.4rem, 0.6rem + 5.2vw, 5rem), wdth 122, wght 700",
+      "labels": "mono 0.78-0.84rem for stack tags, states and meta"
+    },
+    "spacing": {
+      "sheet": "1280px max",
+      "rail": "132px left rail per section",
+      "gutter": "40px (28px under 900px)"
+    },
+    "radius": { "default": "0 (square, editorial)" },
+    "shadows": {},
+    "motion": {
+      "hero": "name rises in, figure and lede fade in; disabled under prefers-reduced-motion"
+    },
+    "density": "comfortable, editorial"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": ["band + rail row", "ledger list with state dot", "mono stack tags", "spec dl", "visit link"],
+    "patterns": ["ruled sections with a left rail label", "status dots: live / building / local"]
+  },
+  "constraints": {
+    "must": [
+      "Keep the paper-and-ink editorial identity (Archivo + IBM Plex Mono, warm paper, ruled bands)",
+      "Keep all factual content matching the resume; do not invent claims or numbers",
+      "Stay a dependency-free static site deployable to S3 + CloudFront",
+      "Respect prefers-reduced-motion and keep visible focus"
+    ],
+    "avoid": ["gradients", "glassmorphism", "card grids with shadows", "rounded SaaS styling", "JS frameworks"]
+  },
+  "decisions": [
+    {
+      "date": "2026-11-26",
+      "decision": "Keep the paper-and-ink world; add a skim layer instead of a redesign: one ink-black resume button plus an email link in the hero, a one-line outcome under every role and project title, and a ruled 4-figure tally inside the VALANTECH entry. No system diagrams. Stack section stays complete.",
+      "source": "user choice after impeccable critique 2026-11-26"
+    }
+  ],
+  "evidence": ["styles.css :root tokens", "index.html section structure"],
+  "generatedAt": "2026-11-26T13:15:03.719Z"
+}
