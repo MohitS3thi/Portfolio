@@ -4,13 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manvendra Sethi — full-stack software engineer</title>
-<meta name="description" content="Manvendra Sethi, full-stack engineer in Bangalore. Go, PostgreSQL, Flutter, Next.js and AWS: rotating-token sign-in, concurrency-safe writes and order flows that survive partner outages.">
+<meta name="description" content="Manvendra Sethi, full-stack engineer in Bangalore. Go, Java/Spring Boot, PostgreSQL, Next.js and AWS: rotating-token sign-in, concurrency-safe writes, fault-tolerant order flows and data pipelines.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Manvendra Sethi — full-stack software engineer">
-<meta property="og:description" content="Go, PostgreSQL, Flutter, Next.js and AWS. Open to backend and full-stack roles, Bangalore or remote.">
-<meta property="og:url" content="https://d16puh3ennxkbt.cloudfront.net/">
-<meta property="og:image" content="https://d16puh3ennxkbt.cloudfront.net/assets/portrait-stipple.png">
-<meta property="og:image:alt" content="Stipple ink drawing of Manvendra Sethi at his desk.">
+<meta property="og:description" content="Go, Java/Spring Boot, PostgreSQL, Next.js and AWS. Open to backend and full-stack roles, Bangalore or remote.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#FBF5EA">
 
@@ -56,11 +53,11 @@
         <span><span>Manvendra</span></span>
         <span><span>Sethi</span></span>
       </h1>
-      <p class="hero-claim">Building reliable, secure systems — Go, PostgreSQL and Flutter at work, Next.js and AWS beside it.</p>
+      <p class="hero-claim">Building reliable, secure systems — Go and Spring Boot on PostgreSQL at work, Next.js and AWS beside it.</p>
       <p class="hero-detail">
-        Backend intern at VALANTECH on Suljhaoo Daily, and sole full-stack developer on Maansik.
-        Rotating-token authentication, concurrency-safe writes and fault-tolerant order flows,
-        deployed on AWS with Docker, Nginx and TLS.
+        Backend intern at VALANTECH on the Suljhaoo platform, and sole full-stack developer on Maansik.
+        Rotating-token authentication, concurrency-safe writes, fault-tolerant order flows and
+        data pipelines, deployed on AWS with Docker and Nginx.
       </p>
       <p class="hero-actions">
         <a class="act act-primary" href="Manvendra-Sethi-Resume.pdf" target="_blank" rel="noopener noreferrer">Read the resume<span class="sr-only"> (PDF, opens in a new tab)</span></a>
@@ -104,51 +101,63 @@
             <p class="state is-live">now</p>
             <div class="entry">
               <h3>Backend Developer Intern, VALANTECH</h3>
-              <p class="outcome">Sign-in, money and orders that stay correct when requests race or a partner system goes down.</p>
-              <ul class="stack">
-                <li>Flutter</li><li>Riverpod</li><li>Go</li><li>chi</li><li>Uber Fx</li>
-                <li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>AWS</li>
-              </ul>
+              <p class="outcome">Backends that stay correct when requests race, a partner system goes down or a bulk import fails halfway.</p>
               <p>
-                <b>Suljhaoo Daily</b> is a hyperlocal shopping app that links customers with
-                nearby kirana stores. I built the customer mobile app and its Go backend, about
-                63k lines of code, tests and design docs across 62 commits, plus the master
-                product catalogue for the shop-owner app.
+                <b>Suljhaoo</b> is a hyperlocal commerce platform linking customers with nearby
+                kirana stores. I work on two of its products: the customer app and the
+                shop-owner point-of-sale app.
               </p>
-              <dl class="tally">
-                <div><dt>REST endpoints</dt><dd>63</dd></div>
-                <div><dt>PostgreSQL tables</dt><dd>19</dd></div>
-                <div><dt>passing app tests</dt><dd>456</dd></div>
-                <div><dt>products in one all-or-nothing import</dt><dd>18.7k</dd></div>
-              </dl>
-              <ul class="points">
-                <li>
-                  <b>Order requests to shops.</b> A transactional outbox, a cursor-polled partner
-                  feed and idempotency keys, so a partner outage or a retried tap never loses or
-                  duplicates an order. Only the confirmed shop sees the customer's full address.
-                </li>
-                <li>
-                  <b>Sign-in.</b> Google OAuth 2.0 / OIDC, phone OTP and argon2id email login, all
-                  linked to one account. 15-minute JWTs with rotating refresh tokens; reusing an
-                  old token revokes the whole session family. OTP eligibility is checked before
-                  any SMS goes out, so a login code can never create an account.
-                </li>
-                <li>
-                  <b>Split bills.</b> Groups, equal or custom splits, and payments that settle only
-                  when confirmed (6 tables, 15 endpoints). Versioned writes keep balances correct
-                  under concurrent edits, and contacts are never uploaded.
-                </li>
-                <li>
-                  <b>Expense tracker.</b> Categories, recurring bills, budget alerts and scheduled
-                  reminders, from a 14-decision spec to on-device testing on Android.
-                </li>
-                <li>
-                  <b>Master product catalogue</b> for the shop-owner app, in Java / Spring Boot.
-                  An all-or-nothing CSV import of 18.7k products with GS1 check-digit validation,
-                  a per-row error report and a dry run, plus a barcode lookup API with greppable
-                  failure logs, tested with Testcontainers.
-                </li>
-              </ul>
+
+              <div class="product">
+                <h4>Suljhaoo Daily <span>customer app</span></h4>
+                <ul class="stack">
+                  <li>Go</li><li>chi</li><li>Uber Fx</li><li>pgx</li><li>PostgreSQL</li><li>AWS SSM</li>
+                </ul>
+                <ul class="points">
+                  <li>
+                    <b>Go backend, end to end.</b> Built from written design specs: the REST API, the
+                    PostgreSQL schema and goose migrations run under an advisory lock, per-IP rate
+                    limiting, and contract tests that run the same suite against the in-memory and
+                    Postgres stores.
+                  </li>
+                  <li>
+                    <b>Order requests to shops.</b> A transactional outbox, a cursor-polled partner
+                    feed and idempotency keys, so a partner outage or a retried tap never loses or
+                    duplicates an order.
+                  </li>
+                  <li>
+                    <b>Sign-in.</b> Google OAuth 2.0 / OIDC, phone-OTP and argon2id sign-in linked to
+                    one account, with 15-minute JWTs and rotating refresh tokens; reusing an old
+                    token revokes the whole session family.
+                  </li>
+                  <li>
+                    <b>Split bills,</b> built end to end, with versioned writes that keep balances
+                    correct under concurrent edits.
+                  </li>
+                </ul>
+              </div>
+
+              <div class="product">
+                <h4>Suljhaoo Retailer <span>shop-owner POS app</span></h4>
+                <ul class="stack">
+                  <li>Java</li><li>Spring Boot</li><li>JPA / Hibernate</li><li>PostgreSQL</li>
+                  <li>Python</li><li>AWS S3 / CloudFront</li>
+                </ul>
+                <ul class="points">
+                  <li>
+                    <b>Barcode-keyed product catalogue</b> in Spring Boot and PostgreSQL: an
+                    all-or-nothing CSV import with JDBC batch upserts, merge rules, a per-row error
+                    report and dry run, and a lookup API with GS1 validation and greppable failure
+                    logs (Postgres SQLState, no row data), tested with Testcontainers.
+                  </li>
+                  <li>
+                    <b>Barcode stock and product images.</b> Schema migrations for barcode stock
+                    entry and shop-generated barcodes, and the Python pipeline that cleans raw retail
+                    data and moves product images to S3 / CloudFront, verified file by file by
+                    checksum.
+                  </li>
+                </ul>
+              </div>
             </div>
           </li>
         </ul>
@@ -160,35 +169,10 @@
     <div class="sheet row">
       <div class="rail">
         <h2 class="rail-name">Work</h2>
-        <p class="rail-note">Two of these are live right now. The URLs go straight to them.</p>
+        <p class="rail-note">Links go to the code on GitHub.</p>
       </div>
       <div class="band-body">
         <ul class="ledger">
-
-          <li>
-            <p class="state is-live">live</p>
-            <div class="entry">
-              <h3>Spend Shelf</h3>
-              <p class="outcome">Running in production on one EC2 instance, with six production failures tracked down and fixed.</p>
-              <ul class="stack">
-                <li>Django</li><li>PostgreSQL</li><li>Docker Compose</li>
-                <li>Gunicorn</li><li>Nginx</li><li>AWS EC2</li>
-              </ul>
-              <p>
-                Expense analytics app with authentication, dashboards, recurring transactions
-                and CSV import and export. Multi-container Django / PostgreSQL / Nginx stack on
-                one EC2 instance, with security groups, an Elastic IP and
-                <b>HTTPS through Let's Encrypt</b>.
-              </p>
-              <p>
-                The six issues included Gunicorn binding to 127.0.0.1 from a Compose YAML bug,
-                a stale container IP causing Nginx 502s, a
-                full 8 GB EBS volume from Docker build layers, and missing env vars
-                (DisallowedHost).
-              </p>
-            </div>
-            <a class="visit" href="https://spendshelf.duckdns.org/" target="_blank" rel="noopener noreferrer">spendshelf.duckdns.org<span class="sr-only"> (opens in a new tab)</span></a>
-          </li>
 
           <li>
             <p class="state is-wip">building</p>
@@ -215,6 +199,31 @@
           </li>
 
           <li>
+            <p class="state is-done">shipped</p>
+            <div class="entry">
+              <h3>Spend Shelf</h3>
+              <p class="outcome">Ran in production on one EC2 instance, with six production failures tracked down and fixed.</p>
+              <ul class="stack">
+                <li>Django</li><li>PostgreSQL</li><li>Docker Compose</li>
+                <li>Gunicorn</li><li>Nginx</li><li>AWS EC2</li>
+              </ul>
+              <p>
+                Expense analytics app with authentication, dashboards, recurring transactions
+                and CSV import and export. Multi-container Django / PostgreSQL / Nginx stack on
+                one EC2 instance, with security groups, an Elastic IP and
+                <b>HTTPS through Let's Encrypt</b>.
+              </p>
+              <p>
+                The six issues included Gunicorn binding to 127.0.0.1 from a Compose YAML bug,
+                a stale container IP causing Nginx 502s, a
+                full 8 GB EBS volume from Docker build layers, and missing env vars
+                (DisallowedHost).
+              </p>
+            </div>
+            <a class="visit" href="https://github.com/MohitS3thi/Spend-Shelf-Django" target="_blank" rel="noopener noreferrer">view on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+
+          <li>
             <p class="state is-wip">building</p>
             <div class="entry">
               <h3>CodeScan</h3>
@@ -233,22 +242,6 @@
               </p>
             </div>
             <a class="visit" href="https://github.com/MohitS3thi/CodeScan-IDE" target="_blank" rel="noopener noreferrer">view on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
-          </li>
-
-          <li>
-            <p class="state is-live">live</p>
-            <div class="entry">
-              <h3>This portfolio</h3>
-              <p class="outcome">A private S3 bucket that only CloudFront can read.</p>
-              <ul class="stack">
-                <li>AWS S3</li><li>CloudFront</li><li>Origin Access Control</li>
-              </ul>
-              <p>
-                CloudFront is the only authorised reader, through Origin Access Control.
-                Public access is blocked at the bucket, and HTTP redirects to HTTPS at the edge.
-              </p>
-            </div>
-            <a class="visit" href="https://d16puh3ennxkbt.cloudfront.net/" target="_blank" rel="noopener noreferrer">view on CloudFront<span class="sr-only"> (opens in a new tab)</span></a>
           </li>
 
           <li>
@@ -291,16 +284,15 @@
           <div class="group">
             <h3>Frontend / mobile</h3>
             <ul>
-              <li>Flutter</li><li>Riverpod</li><li>GoRouter</li><li>Next.js</li>
-              <li>React</li><li>i18n</li><li>HTML / CSS</li>
+              <li>Flutter</li><li>React</li><li>Next.js</li>
             </ul>
           </div>
           <div class="group">
             <h3>Backend</h3>
             <ul>
-              <li>chi</li><li>Uber Fx</li><li>zap</li><li>Spring Boot</li><li>Django</li>
+              <li>Spring Boot</li><li>chi</li><li>Uber Fx</li><li>zap</li><li>Django</li>
               <li>FastAPI</li><li>REST API design</li><li>cursor pagination</li>
-              <li>rate limiting</li><li>transactional outbox</li>
+              <li>rate limiting</li>
             </ul>
           </div>
           <div class="group">
@@ -308,7 +300,7 @@
             <ul>
               <li>PostgreSQL</li><li>schema design</li><li>migrations</li><li>row locks</li>
               <li>partial indexes</li><li>RLS</li><li>pgx</li><li>goose</li><li>Supabase</li>
-              <li>SQLite</li><li>Pandas</li><li>NumPy</li>
+              <li>SQLite</li><li>Pandas</li>
             </ul>
           </div>
           <div class="group">
@@ -322,15 +314,15 @@
             <h3>Cloud</h3>
             <ul>
               <li>AWS EC2</li><li>S3</li><li>CloudFront</li><li>IAM</li><li>SSM</li>
-              <li>Docker</li><li>Docker Compose</li><li>GHCR</li><li>Nginx</li>
-              <li>Gunicorn</li><li>TLS</li><li>GitHub Actions</li><li>Bazel</li><li>Linux</li>
+              <li>Docker</li><li>GHCR</li><li>Nginx</li><li>GitHub Actions</li><li>Bazel</li>
+              <li>Linux</li>
             </ul>
           </div>
           <div class="group">
             <h3>Testing</h3>
             <ul>
-              <li>unit, widget and contract tests</li><li>pytest</li><li>JUnit 5</li>
-              <li>Testcontainers</li><li>on-device verification</li>
+              <li>unit, widget and contract tests</li><li>JUnit 5</li><li>Testcontainers</li>
+              <li>pytest</li><li>on-device verification</li>
             </ul>
           </div>
         </div>
